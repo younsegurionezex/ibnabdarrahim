@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ibnabdarrahim | واحة الاستغفار</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(180deg, #140505 0%, #3d0c02 100%);
+            transition: background 1.5s ease;
+            color: #fff;
+        }
+
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(5px);
+        }
+        .logo { font-size: 22px; font-weight: 900; letter-spacing: 0.5px; direction: ltr; }
+        .progress-container {
+            width: 220px;
+            height: 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #ff5722;
+            transition: width 0.4s ease, background 1s ease;
+        }
+
+        main {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+        #counter-display {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        #sub-text {
+            font-size: 18px;
+            opacity: 0.85;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        #action-btn {
+            padding: 18px 55px;
+            font-size: 26px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #e53935, #b71c1c);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(229, 57, 53, 0.4);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        #action-btn:hover { transform: translateY(-3px); }
+        #action-btn:active { transform: scale(0.95); }
+
+        #sun {
+            position: absolute;
+            top: 12%;
+            left: 15%;
+            width: 110px;
+            height: 110px;
+            background: radial-gradient(circle, #fffde7, #ffd54f, #ffb300);
+            border-radius: 50%;
+            box-shadow: 0 0 80px #ffb300;
+            opacity: 0;
+            transform: translateY(80px);
+            transition: all 2s ease;
+            z-index: 1;
+        }
+
+        #scenery {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30vh;
+            z-index: 2;
+        }
+        #ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60%;
+            background: #210700;
+            transition: background 1.5s ease;
+        }
+
+        #lava-layer {
+            position: absolute;
+            bottom: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            font-size: 45px;
+            transition: opacity 0.5s ease;
+        }
+        .flame { animation: burn 0.8s infinite alternate; }
+        @keyframes burn {
+            from { transform: translateY(0) scale(1); }
+            to { transform: translateY(-8px) scale(1.15); }
+        }
+
+        #nature-layer {
+            position: absolute;
+            bottom: 55%;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            font-size: 65px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease;
+        }
+
+        #traveler {
+            position: absolute;
+            bottom: 55%;
+            right: 8%;
+            font-size: 55px;
+            transition: right 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s, filter 0.25s;
+            z-index: 5;
+        }
+        .step-vanish {
+            opacity: 0.15 !important;
+            filter: blur(5px);
+        }
+
+        #completion-card {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1b5e20;
+            padding: 30px 45px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            max-width: 600px;
+            animation: fadeIn 1s ease;
+        }
+        #completion-card h2 { font-size: 28px; margin-bottom: 10px; }
+        #completion-card p { font-size: 20px; color: #2e7d32; line-height: 1.6; }
+        .reset-btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            z-index: 10;
+            opacity: 0.8;
+            direction: ltr;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ibnabdarrahim.vercel.app</div>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+    </header>
+
+    <div id="sun"></div>
+
+    <main>
+        <div id="interaction-box">
+            <div id="counter-display">0</div>
+            <div id="sub-text">اضغط على الزر لتبدأ رحلتك وتُطفئ لهيب الهموم بالاستغفار</div>
+            <button id="action-btn" onclick="handleIstighfar()">أستغفر الله</button>
+        </div>
+
+        <div id="completion-card">
+            <h2>✨ أشرقت الحياة ✨</h2>
+            <p id="final-phrase">"الحمد لله الذي بنعمته تتم الصالحات، اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا."</p>
+            <button class="reset-btn" onclick="resetSite()">بدء رحلة جديدة</button>
+        </div>
+    </main>
+
+    <div id="scenery">
+        <div id="nature-layer">
+            <span>🌳</span><span>🌺</span><span>🌲</span><span>🌼</span><span>🌳</span>
+        </div>
+        <div id="lava-layer">
+            <span class="flame">🔥</span><span class="flame">🌋</span><span class="flame">🔥</span>
+            <span class="flame">🔥</span><span class="flame">🌋</span><span class="flame">🔥</span>
+        </div>
+        <div id="traveler">🚶‍♂️</div>
+        <div id="ground"></div>
+    </div>
+
+    <footer>© 2026 ibnabdarrahim</footer>
+
+    <script>
+        let count = 0;
+        const target = 100;
+
+        function handleIstighfar() {
+            if (count >= target) return;
+            count++;
+
+            const progress = count / target;
+            document.getElementById('counter-display').innerText = count;
+            document.getElementById('progress-bar').style.width = (progress * 100) + '%';
+
+            const traveler = document.getElementById('traveler');
+            traveler.classList.add('step-vanish');
+            traveler.style.right = (8 + progress * 78) + '%';
+
+            setTimeout(() => {
+                traveler.classList.remove('step-vanish');
+            }, 250);
+
+            document.getElementById('lava-layer').style.opacity = 1 - progress;
+
+            if (count < target) {
+                const r = Math.round(20 + (100 - 20) * progress);
+                const g = Math.round(5 + (181 - 5) * progress);
+                const b = Math.round(5 + (246 - 5) * progress);
+                document.body.style.background = `linear-gradient(180deg, rgb(${r},${g},${b}) 0%, #90caf9 100%)`;
+                
+                document.getElementById('action-btn').style.background = `linear-gradient(135deg, #43a047, #1b5e20)`;
+                document.getElementById('action-btn').style.boxShadow = `0 10px 25px rgba(76, 175, 80, 0.4)`;
+                document.getElementById('progress-bar').style.background = '#4caf50';
+            }
+
+            if (count === target) {
+                document.getElementById('lava-layer').style.display = 'none';
+                document.body.style.background = 'linear-gradient(180deg, #29b6f6 0%, #e1f5fe 100%)';
+                document.getElementById('ground').style.background = '#4caf50';
+
+                const sun = document.getElementById('sun');
+                sun.style.opacity = '1';
+                sun.style.transform = 'translateY(0)';
+
+                const nature = document.getElementById('nature-layer');
+                nature.style.opacity = '1';
+                nature.style.transform = 'translateY(0)';
+
+                document.getElementById('interaction-box').style.display = 'none';
+                document.getElementById('completion-card').style.display = 'block';
+            }
+        }
+
+        function resetSite() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
